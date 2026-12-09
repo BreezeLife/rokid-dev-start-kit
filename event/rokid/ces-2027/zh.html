@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CES 2027 · Rokid Glasses 黑客松参赛指南</title><style>:root{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#172e49;background:#fafbf9;line-height:1.65}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:1.75rem clamp(1rem,5vw,3rem) 2.5rem;max-width:55rem}
+nav,footer{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+nav{justify-content:flex-end;border-bottom:1px solid #c5cfd6;padding-bottom:.6rem;font-size:.9rem}
+a{color:#144d80;text-decoration-thickness:.08em;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:.14em}
+a:focus-visible{outline:2px solid #225e9e;outline-offset:3px}
+[aria-current=page]{font-weight:700}
+h1,h2{line-height:1.22;text-wrap:balance}
+h1{font-size:clamp(2rem,5.1vw,3.1rem);max-width:24ch;letter-spacing:-.035em;margin:1.7rem 0 2rem}
+h2{font-size:clamp(1.3rem,3.5vw,1.7rem);margin:2rem 0 .7rem}
+p,ul{margin:.7rem 0}
+ul{padding-left:1.3rem}
+li+li{margin-top:.6rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem;table-layout:fixed}
+th,td{padding:.6rem .75rem;text-align:left;border:1px solid #c5cfd6;vertical-align:top;overflow-wrap:anywhere}
+th{background:#e9eff3}
+th:first-child{width:30%}
+pre,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+code{background:#eaf0f3;border-radius:.2em;padding:.06em .23em;overflow-wrap:anywhere}
+pre{background:#122e4b;color:#fff;padding:.9rem 1rem;border-radius:.4rem;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+pre code{color:inherit;background:transparent;padding:0;font-size:1em}
+footer{margin-top:2rem;border-top:1px solid #c5cfd6;padding-top:.8rem;font-size:.92rem}
+@media(max-width:480px){body{padding-top:.8rem}th,td{padding:.45rem .5rem}th:first-child{width:31%}}
+@media print{body{padding:0;max-width:none;background:white}nav,footer{display:none}h2{break-after:avoid}pre,table{break-inside:avoid}}</style></head>
+<body><nav aria-label="语言"><a lang="en" hreflang="en" href="index.html">English</a><a lang="zh-CN" hreflang="zh-CN" href="zh.html" aria-current="page">简体中文</a></nav>
+<main><h1>CES 2027 · Rokid Glasses 黑客松参赛指南</h1>
+<h2>1. 选一种方式开发</h2>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>怎么开始</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A · 直接在 AIUI Studio 开发</strong></td>
+<td>选「对话创建」，启用内置 Skill <code>aiui-dev</code>，用对话生成项目，在「代码」页查看和修改。<a href="https://aiui-global.rokid.com/">打开 Studio 国际站</a></td>
+</tr>
+<tr>
+<td><strong>B · 用第三方 Vibe Coding 工具开发</strong></td>
+<td>把下面两行作为一条消息发给 Codex、Claude Code 或 Cursor。将第二行换成你的产品定义。开发和本地自测完成后，把含 <code>app.json</code> 的目录从本地或 GitHub 导入 Studio。<a href="https://github.com/BreezeLife/rokid-aiui-agent-skill">团队开发 Skill</a></td>
+</tr>
+</tbody></table>
+<p><strong>路线 B · 可直接复制的提示词</strong></p>
+<pre><code class="language-text">use skill https://github.com/BreezeLife/rokid-aiui-agent-skill
+为布展人员做一个 Rokid 眼镜清单。每轻点一次镜腿，显示下一项。全部完成后显示「准备就绪」。
+</code></pre>
+<p><strong>Voice Agent 可选。</strong> 想让用户连续提问、听到回答，可以用 Agora（声网）。将语音 Skill 解压到本地项目，运行 <code>npx skills add ./rokid-agora-voice-agent</code>。如果增强现实（AR）体验需要实时音视频通话，可选 Agora RTC。<a href="./rokid-agora-voice-agent.zip">语音 Skill 压缩包</a> · <a href="https://breezelife.github.io/rokid-dev-start-kit/build/agora-voice-agent/?lang=zh">语音 Agent 教程</a> · <a href="https://docs.agora.io/en/realtime-media/rtc/get-started-sdk">Agora RTC 文档</a></p>
+<h2>2. 先模拟，再上眼镜</h2>
+<p>两条路线都在 Studio 打开 <strong>Simulator → Preview</strong>，逐项轻点，确认最后显示“准备就绪”。然后选一种真机测试方式。</p>
+<ul>
+<li><strong>有开发数据线</strong>：连接电脑和眼镜，在眼镜上允许 USB 调试，用 AIX 命令行直接安装并启动项目。<a href="https://open.rokid.com/aiui/guide/debug/cli_device_debug?lang=zh-CN&version=0.19.0">有线调试步骤</a></li>
+<li><strong>没有开发数据线</strong>：在 <strong>Device Debug → Package and Save</strong> 打包并保存。显示 <strong>Synced</strong> 后，用同一账号登录手机 Hi Rokid 并连接眼镜，打开 <strong>眼镜设置 → 开发者选项 → AIUI → 更新眼镜资源包</strong>。下载成功后，唤醒眼镜，说“打开布展清单”，换成自己的 Agent 名称，走一遍完整流程。<a href="https://open.rokid.com/aiui/guide/debug/real_device_debug?lang=zh-CN&version=0.19.0">真机同步指南</a></li>
+</ul>
+<h2>3. 上架智能体商店（可选）</h2>
+<p>真机跑通后，在 Studio「构建与提审」填写简介和权限用途，上传图标及 3–5 份预览素材（至少一图一视频），点 <strong>Submit for Review</strong>。<a href="https://open.rokid.com/aiui/guide/quickstart/quickstart?lang=zh-CN&version=latest">官方上架说明</a></p>
+<h2>4. 参赛 Spatial Joy</h2>
+<p>参加 CES 黑客松的队伍可以在开发期间同步报名 Spatial Joy。填写团队信息和项目计划，提交报名表即可。 <a href="https://spatialjoy.rokid.com/signup?eventId=15">Spatial Joy 报名入口</a></p>
+<p><strong>开发资料</strong>　<a href="https://breezelife.github.io/rokid-dev-start-kit/build/?lang=zh">Rokid Pioneer DevKit</a> · <a href="https://open.rokid.com/aiui/guide/quickstart/intro?lang=zh-CN&version=0.19.0">AIUI 开发文档</a> · <a href="https://open.rokid.com/aiui/design/visual/monochrome?lang=zh-CN&version=0.19.0">眼镜界面设计规范</a></p>
+</main>
+<footer aria-label="下载"><a href="Rokid-CES-2027-Guide-ZH.md" download>Markdown</a><a href="Rokid-CES-2027-Guide-ZH.pdf" download>单页指南 PDF</a><a href="Rokid-CES-2027-Infographic-ZH.png" download>信息图 PNG</a></footer>
+</body></html>
